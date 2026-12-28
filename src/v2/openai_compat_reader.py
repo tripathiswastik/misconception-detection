@@ -291,19 +291,21 @@ def run_reader(args: argparse.Namespace) -> None:
                 if rec.get("latency_s") is not None:
                     latencies.append(float(rec["latency_s"]))
                 p_obj = rec.get("parsed")
+                if not isinstance(p_obj, dict):
+                    continue
+                n_parsed += 1
                 ri = id_to_row.get(str(rec.get("trace_id", "")))
-                if isinstance(p_obj, dict):
-                    n_parsed += 1
-                    if ri is not None:
-                        agg[ri] += np.array(scores_to_prob_vector(p_obj, classes), dtype=np.float64)
-                        cnt[ri] += 1
-                        if "final_answer_correct" in df.columns:
-                            pred_fc = p_obj.get("final_answer_correct")
-                            if isinstance(pred_fc, bool):
-                                gold_fc = bool(df.iloc[ri]["final_answer_correct"])
-                                n_ans_eval += 1
-                                if pred_fc == gold_fc:
-                                    n_ans_ok += 1
+                if ri is None:
+                    continue
+                agg[ri] += np.array(scores_to_prob_vector(p_obj, classes), dtype=np.float64)
+                cnt[ri] += 1
+                pred_fc = p_obj.get("final_answer_correct")
+                if "final_answer_correct" not in df.columns or not isinstance(pred_fc, bool):
+                    continue
+                gold_fc = bool(df.iloc[ri]["final_answer_correct"])
+                n_ans_eval += 1
+                if pred_fc == gold_fc:
+                    n_ans_ok += 1
 
     valid = cnt > 0
     agg[valid] /= cnt[valid, None]
@@ -313,7 +315,7 @@ def run_reader(args: argparse.Namespace) -> None:
     summary: Dict[str, Any] = {
         "model_id": f"{args.provider}:{model_id}",
         "split": tag,
-        "n_rows": int(len(df)),
+        "n_rows": len(df),
         "n_passes": int(args.n_passes),
         "total_records": n_records,
         "json_parse_rate": (n_parsed / n_records) if n_records else 0.0,

@@ -113,6 +113,14 @@ def make_cache_key(trace_id: str, model_id: str, pass_id: int, prompt_hash: str)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 
 
+def _parse_json_dict(candidate: str) -> Optional[Dict[str, Any]]:
+    try:
+        obj = json.loads(candidate)
+    except json.JSONDecodeError:
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
 def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
     """Extract the first valid JSON object from raw model output (handles code fences)."""
     if not raw_text:
@@ -120,21 +128,14 @@ def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
     text = raw_text.strip()
     fence_match = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, flags=re.DOTALL)
     if fence_match:
-        try:
-            obj = json.loads(fence_match.group(1))
-            return obj if isinstance(obj, dict) else None
-        except json.JSONDecodeError:
-            pass
+        fenced = _parse_json_dict(fence_match.group(1))
+        if fenced is not None:
+            return fenced
 
     start = text.find("{")
     end = text.rfind("}")
     if start >= 0 and end > start:
-        candidate = text[start:end + 1]
-        try:
-            obj = json.loads(candidate)
-            return obj if isinstance(obj, dict) else None
-        except json.JSONDecodeError:
-            return None
+        return _parse_json_dict(text[start:end + 1])
     return None
 
 
@@ -223,6 +224,64 @@ def _select_pilot_indices(df: Any, n_total: int = 150, seed: int = 42) -> List[i
     return merged.index.tolist()
 
 
+def _load_vlm_backend(args: argparse.Namespace) -> Tuple[Any, Any, Any]:
+    """Load transformers or vLLM backend lazily so unit tests run locally without GPU deps."""
+    if args.backend != "transformers":
+        from vllm import LLM  # type: ignore[import-not-found]
+
+        vllm_kwargs: Dict[str, Any] = {
+            "model": args.model_id,
+            "limit_mm_per_prompt": {"image": 2},
+            "gpu_memory_utilization": 0.92,
+        }
+        if args.quant == "fp8":
+            vllm_kwargs["quantization"] = "fp8"
+        return None, None, LLM(**vllm_kwargs)
+
+    import subprocess
+    import sys
+
+    if Path("/kaggle").exists():
+        subprocess.run(
+            [
+                sys.executable, "-m", "pip", "install", "-q",
+                "transformers>=4.49.0", "accelerate", "bitsandbytes", "torchvision", "qwen-vl-utils",
+            ],
+            check=False,
+        )
+
+    import torch
+    import transformers
+    from transformers import AutoProcessor, BitsAndBytesConfig
+
+    vlm_cls: Any = getattr(transformers, "Qwen2_5_VLForConditionalGeneration", None)
+    if vlm_cls is None:
+        vlm_cls = getattr(transformers, "Qwen2VLForConditionalGeneration", None)
+    if vlm_cls is None:
+        raise ImportError(
+            "Installed transformers lacks Qwen2_5_VLForConditionalGeneration / Qwen2VLForConditionalGeneration; "
+            "upgrade transformers>=4.49.0 on GPU."
+        )
+
+    load_kwargs: Dict[str, Any] = {"device_map": "auto"}
+    if args.quant == "4bit":
+        load_kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_quant_type="nf4",
+        )
+    else:
+        load_kwargs["torch_dtype"] = torch.float16
+
+    processor = AutoProcessor.from_pretrained(
+        args.model_id,
+        min_pixels=256 * 28 * 28,
+        max_pixels=args.max_pixels,
+    )
+    model = vlm_cls.from_pretrained(args.model_id, **load_kwargs)
+    return processor, model, None
+
+
 def run_reader(args: argparse.Namespace) -> None:
     """Execute multi-pass dual-image VLM reading with resumable JSONL output."""
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
@@ -239,67 +298,7 @@ def run_reader(args: argparse.Namespace) -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     model_slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", args.model_id)
-
-    # Load VLM backend lazily so unit tests run locally without torch/vllm
-    processor: Any = None
-    model: Any = None
-    vllm_engine: Any = None
-    if args.backend == "transformers":
-        import subprocess
-        import sys
-
-        if Path("/kaggle").exists():
-            subprocess.run(
-                [
-                    sys.executable, "-m", "pip", "install", "-q",
-                    "transformers>=4.49.0", "accelerate", "bitsandbytes", "torchvision", "qwen-vl-utils",
-                ],
-                check=False,
-            )
-
-        import torch
-        import transformers
-        from transformers import AutoProcessor, BitsAndBytesConfig
-
-        vlm_cls: Any = getattr(transformers, "Qwen2_5_VLForConditionalGeneration", None)
-        if vlm_cls is None:
-            vlm_cls = getattr(transformers, "Qwen2VLForConditionalGeneration", None)
-        if vlm_cls is None:
-            raise ImportError(
-                "Installed transformers lacks Qwen2_5_VLForConditionalGeneration / Qwen2VLForConditionalGeneration; "
-                "upgrade transformers>=4.49.0 on GPU."
-            )
-
-        bnb = None
-        load_kwargs: Dict[str, Any] = {"device_map": "auto"}
-        if args.quant == "4bit":
-            bnb = BitsAndBytesConfig(
-                load_in_4bit=True,
-                bnb_4bit_compute_dtype=torch.float16,
-                bnb_4bit_quant_type="nf4",
-            )
-            load_kwargs["quantization_config"] = bnb
-        else:
-            load_kwargs["torch_dtype"] = torch.float16
-
-        processor = AutoProcessor.from_pretrained(
-            args.model_id,
-            min_pixels=256 * 28 * 28,
-            max_pixels=args.max_pixels,
-        )
-        model = vlm_cls.from_pretrained(args.model_id, **load_kwargs)
-    else:
-        from vllm import LLM, SamplingParams  # type: ignore[import-not-found]
-
-        vllm_kwargs: Dict[str, Any] = {
-            "model": args.model_id,
-            "limit_mm_per_prompt": {"image": 2},
-            "gpu_memory_utilization": 0.92,
-        }
-        if args.quant == "fp8":
-            vllm_kwargs["quantization"] = "fp8"
-        vllm_engine = LLM(**vllm_kwargs)
-        _ = SamplingParams
+    processor, model, vllm_engine = _load_vlm_backend(args)
 
     for split_name in splits_to_run:
         csv_path = _find_data_file(f"{split_name}.csv", data_dir)
@@ -449,22 +448,23 @@ def run_reader(args: argparse.Namespace) -> None:
                 if row_j.get("latency_s") is not None:
                     latencies.append(float(row_j["latency_s"]))
                 p_obj = row_j.get("parsed")
-                if isinstance(p_obj, dict):
-                    n_parsed += 1
-                    ri = id_to_row.get(str(row_j.get("trace_id", "")))
-                    if ri is not None and "final_answer_correct" in df.columns:
-                        pred_fc = p_obj.get("final_answer_correct")
-                        if isinstance(pred_fc, bool):
-                            gold_fc = bool(df.iloc[ri]["final_answer_correct"])
-                            n_ans_eval += 1
-                            if pred_fc == gold_fc:
-                                n_ans_ok += 1
+                if not isinstance(p_obj, dict):
+                    continue
+                n_parsed += 1
+                ri = id_to_row.get(str(row_j.get("trace_id", "")))
+                pred_fc = p_obj.get("final_answer_correct")
+                if ri is None or "final_answer_correct" not in df.columns or not isinstance(pred_fc, bool):
+                    continue
+                gold_fc = bool(df.iloc[ri]["final_answer_correct"])
+                n_ans_eval += 1
+                if pred_fc == gold_fc:
+                    n_ans_ok += 1
 
         summary: Dict[str, Any] = {
             "model_id": args.model_id,
             "split": split_name,
             "pilot": bool(args.pilot),
-            "n_rows": int(len(df)),
+            "n_rows": len(df),
             "n_passes": int(args.n_passes),
             "total_records": n_records,
             "json_parse_rate": (n_parsed / n_records) if n_records else 0.0,

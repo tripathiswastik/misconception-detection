@@ -1,0 +1,12 @@
+{
+  "model_id": "google/gemma-4-31b-it",
+  "split": "train_pilot150",
+  "reasoning_effort": "low",
+  "max_same_q_examples": 0,
+  "eval_rows": 140,
+  "answer_check_acc": 0.9357142857142857,
+  "start_balance_usd": 0.72151072,
+  "end_balance_usd": 0.39359782,
+  "errors_total": 10,
+  "raw_map3": 0.7773809523809524
+}

@@ -34,9 +34,9 @@ from PIL import Image
 import requests  # type: ignore[import-untyped]
 
 # ==================== CONFIG (edit these per run) ====================
-PILOT_ONLY = True          # True -> 150 balanced rows first (~$0.10-0.50); False -> full split
-SPLIT = "train"            # "train" | "test"
-N_PASSES = 1               # 1 = fast initial pass; 2-3 = Read Many Times averaging
+PILOT_ONLY: bool = True    # True -> 150 balanced rows first (~$0.10-0.50); False -> full split
+SPLIT: str = "train"       # "train" | "test"
+N_PASSES: int = 1          # 1 = fast initial pass; 2-3 = Read Many Times averaging
 PREFERRED_MODELS = [
     "google/gemini-3.8-flash",
     "google/gemini-3.6-flash",
@@ -44,12 +44,15 @@ PREFERRED_MODELS = [
     "google/gemini-3.5-flash-lite",
     "google/gemma-4-31b-it",
 ]
-REASONING_EFFORT = "low"   # "low" for all rows; "high" for hard rows (top_prob < 0.85)
-MAX_SAME_Q_EXAMPLES = 0    # 0 = example-free (best on hard rows!); 4-6 = LOO same-Q (10th place)
-HARD_ONLY_FROM_JSONL = ""  # Optional path to pass-1 JSONL to re-read only rows with top_prob < 0.85
+REASONING_EFFORT: str = "low"  # "low" for all rows; "high" for hard rows (top_prob < 0.85)
+MAX_SAME_Q_EXAMPLES: int = 0   # 0 = example-free (best on hard rows!); 4-6 = LOO same-Q (10th place)
+ROW_START: int = 0             # Slice start (inclusive) for multi-day batching (e.g. 0, 1550, 3100)
+ROW_END: Optional[int] = None  # Slice end (exclusive); None = full split
+HARD_ONLY_FROM_JSONL: str = "" # Optional path to pass-1 JSONL to re-read only rows with top_prob < 0.85
 HARD_TOP_PROB_THRESH = 0.85
-MAX_WORKERS = 6
-MAX_IMG_SIDE = 1024
+MAX_WORKERS: int = 6
+MAX_IMG_SIDE: int = 1024
+MAX_TOKENS: int = 8192     # Prevents thinking-token truncation mid-JSON
 STOP_AT_BALANCE_USD = 0.50
 OUT_DIR = Path("/kaggle/working/v2_proxy")
 # ===================================================================
@@ -150,7 +153,6 @@ def extract_root_finding_text(raw_misc: Any, max_words: int = 35) -> str:
 
 def build_prompt(
     row: Dict[str, Any],
-    taxonomy_block: str,
     has_q_img: bool,
     few_shot_block: str,
     pass_idx: int,
@@ -167,7 +169,6 @@ def build_prompt(
     )
     ex_section = f"\nLabelled workings from the SAME question (reference only; do NOT copy blindly if error differs):\n{few_shot_block}\n" if few_shot_block else ""
     return (
-        "You are an expert K-12 mathematics teacher diagnosing Indonesian student handwritten work.\n"
         f"{img_note}"
         f"Grade: {row.get('grade', '')} | Topic: {row.get('topic_name', '')}\n"
         f"Question: {row.get('question_text', '')}\n"
@@ -187,10 +188,16 @@ def build_prompt(
         '  "findings": [{"step": "L?", "code": "CODE", "is_root": true, "explanation": "..."}],\n'
         '  "top5_codes": ["CODE1", "CODE2", "CODE3", "CODE4", "CODE5"],\n'
         '  "code_probs": {"CODE1": 0.65, "CODE2": 0.20, "CODE3": 0.10, "CODE4": 0.03, "CODE5": 0.02}\n'
-        "}\n\n"
-        "Valid root codes (ONLY from this list; probs sum to 1.0):\n"
-        f"{taxonomy_block}"
+        "}"
     )
+
+
+def _parse_json_dict(raw: str) -> Optional[Dict[str, Any]]:
+    try:
+        obj = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    return obj if isinstance(obj, dict) else None
 
 
 def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
@@ -199,18 +206,12 @@ def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
     text = raw_text.strip()
     m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, flags=re.DOTALL)
     if m:
-        try:
-            obj = json.loads(m.group(1))
-            return obj if isinstance(obj, dict) else None
-        except json.JSONDecodeError:
-            pass
+        fenced = _parse_json_dict(m.group(1))
+        if fenced is not None:
+            return fenced
     s, e = text.find("{"), text.rfind("}")
     if s >= 0 and e > s:
-        try:
-            obj = json.loads(text[s:e + 1])
-            return obj if isinstance(obj, dict) else None
-        except json.JSONDecodeError:
-            return None
+        return _parse_json_dict(text[s:e + 1])
     return None
 
 
@@ -261,7 +262,8 @@ def run() -> None:
     train_df = cast(pd.DataFrame, pd.read_csv(train_path))
     df = cast(pd.DataFrame, train_df.copy() if SPLIT == "train" else pd.read_csv(target_path))
 
-    # Optional hard-row filter from a prior JSONL pass
+    # Optional hard-row filter or row-range batching
+    slice_tag = ""
     if HARD_ONLY_FROM_JSONL and Path(HARD_ONLY_FROM_JSONL).exists():
         hard_ids: Set[str] = set()
         with open(HARD_ONLY_FROM_JSONL, "r", encoding="utf-8") as fin:
@@ -272,6 +274,7 @@ def run() -> None:
                     if max(pv) < HARD_TOP_PROB_THRESH:
                         hard_ids.add(str(r["trace_id"]))
         df = cast(pd.DataFrame, df[df["trace_id"].astype(str).isin(hard_ids)].reset_index(drop=True))
+        slice_tag = "_hard"
         print(f"[Proxy] Hard-only filter (< {HARD_TOP_PROB_THRESH}): {len(df)} rows")
     elif PILOT_ONLY:
         if "final_answer_correct" in df.columns:
@@ -284,7 +287,12 @@ def run() -> None:
                 .reset_index(drop=True),
             )
         else:
-            df = cast(pd.DataFrame, df.sample(min(150, len(df)), random_state=42).reset_index(drop=True))
+            df = df.sample(min(150, len(df)), random_state=42).reset_index(drop=True)
+    elif ROW_START > 0 or ROW_END is not None:
+        end_i = len(df) if ROW_END is None else min(len(df), ROW_END)
+        df = cast(pd.DataFrame, df.iloc[ROW_START:end_i].reset_index(drop=True))
+        slice_tag = f"_{ROW_START}_{end_i}"
+        print(f"[Proxy] Batch slice [{ROW_START}:{end_i}]: {len(df)} rows")
 
     img_dir = find_image_dir(str(df.iloc[0]["image_file"]))
     q_nn = df["question_image_file"].dropna()
@@ -292,7 +300,7 @@ def run() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{model_id}_{REASONING_EFFORT}_ex{MAX_SAME_Q_EXAMPLES}")
-    tag = f"{SPLIT}_pilot{len(df)}" if PILOT_ONLY else SPLIT
+    tag = f"{SPLIT}_pilot{len(df)}" if PILOT_ONLY else f"{SPLIT}{slice_tag}"
     jsonl_path = OUT_DIR / f"proxy_reads_{slug}_{tag}.jsonl"
 
     done_keys: Set[str] = set()
@@ -313,7 +321,7 @@ def run() -> None:
     by_q: Dict[str, List[Dict[str, Any]]] = {}
     if MAX_SAME_Q_EXAMPLES > 0:
         for _, r in train_df.iterrows():
-            by_q.setdefault(str(r["question_id"]), []).append(r.to_dict())
+            by_q.setdefault(str(r["question_id"]), []).append(dict(r.to_dict()))
 
     jobs: List[Tuple[int, str, str, Dict[str, Any]]] = []
     for p_id in range(N_PASSES):
@@ -352,14 +360,21 @@ def run() -> None:
                 fs_lines.append(
                     f"- root={ex.get('root_code')} | fac={ex.get('final_answer_correct')} | {extract_root_finding_text(ex.get('misconceptions'), 25)}"
                 )
-        prompt = build_prompt(rd, taxonomy_block, has_q, "\n".join(fs_lines), p_id)
-        content: List[Dict[str, Any]] = [{"type": "image_url", "image_url": {"url": u}} for u in urls]
+        # Static prefix first triggers automatic prefix caching (~8x cheaper input tokens)
+        static_prefix = (
+            "You are an expert K-12 mathematics teacher diagnosing Indonesian student handwritten work.\n"
+            "Valid root codes (choose ONLY from this exact list; code_probs must sum to 1.0):\n"
+            f"{taxonomy_block}"
+        )
+        prompt = build_prompt(rd, has_q, "\n".join(fs_lines), p_id)
+        content: List[Dict[str, Any]] = [{"type": "text", "text": static_prefix}]
+        content.extend({"type": "image_url", "image_url": {"url": u}} for u in urls)
         content.append({"type": "text", "text": prompt})
         payload: Dict[str, Any] = {
             "model": model_id,
             "messages": [{"role": "user", "content": content}],
             "temperature": 0.0 if p_id == 0 else 0.5,
-            "max_tokens": 3072,
+            "max_tokens": MAX_TOKENS,
             "reasoning_effort": REASONING_EFFORT,
         }
         t0 = time.time()
@@ -418,8 +433,8 @@ def run() -> None:
                             bal_now = float(br.json().get("balanceUsd", -1.0))
                             if 0 <= bal_now <= STOP_AT_BALANCE_USD:
                                 stop_flag.set()
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        print(f"  [warn] balance check failed: {type(exc).__name__}")
                     print(f"  progress {done_cnt}/{len(jobs)} | errors={err_cnt} | bal=${bal_now:.2f} | last={st}")
 
     # Aggregate & score

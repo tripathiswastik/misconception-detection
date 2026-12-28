@@ -23,6 +23,8 @@ data/unlabelled.csv
 
 # Large Binary Arrays & Zip Archives (Feature Matrices)
 artifacts/*.npy
+artifacts/**/*.npy
+artifacts/**/*.jsonl
 artifacts/*.npz
 artifacts/*.pt
 artifacts/*.pth
