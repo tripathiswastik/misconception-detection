@@ -1,0 +1,19 @@
+{
+  "model_id": "gemini-3.5-flash-lite",
+  "split": "train_pilot150",
+  "n_rows": 150,
+  "n_passes": 1,
+  "total_records": 150,
+  "json_parse_rate": 0.9933333333333333,
+  "answer_check_acc": 0.912751677852349,
+  "answer_check_eval_n": 149,
+  "avg_latency_s": 5.954693333333333,
+  "eval_rows": 149,
+  "raw_map3": 0.6297539149888143,
+  "raw_none_share": 0.4429530201342282,
+  "raw_generic_share": 0.3825503355704698,
+  "saerens_map3": 0.6185682326621923,
+  "saerens_delta": -0.011185682326621982,
+  "saerens_none_share": 0.42953020134228187,
+  "saerens_generic_share": 0.31543624161073824
+}

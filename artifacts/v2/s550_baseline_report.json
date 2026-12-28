@@ -1,0 +1,35 @@
+{
+  "raw_oof_map3": 0.5383333333333333,
+  "composite_map3": 0.5393941096356827,
+  "seen_map3": 0.5400749063670413,
+  "unseen_map3": 0.5242424242424243,
+  "seen_count": 1335,
+  "unseen_count": 165,
+  "hard_row_map3": 0.29094827586206895,
+  "hard_row_count": 696,
+  "rare_map3": 0.16666666666666666,
+  "rare_count": 46,
+  "ultra_rare_map3": 0.057471264367816084,
+  "ultra_rare_count": 29,
+  "top1_acc": 0.4093333333333333,
+  "none_pred_share": 0.6406666666666667,
+  "none_true_share": 0.3373333333333333,
+  "generic_pred_share": 0.072,
+  "generic_true_share": 0.262,
+  "false_none_demotions": 102,
+  "total_none_rows": 506,
+  "fold_map3": [
+    0.5555555555555555,
+    0.5472222222222223,
+    0.5038888888888889,
+    0.5372222222222222,
+    0.5477777777777777
+  ],
+  "recalls": {
+    "recall_at_1": 0.4093333333333333,
+    "recall_at_3": 0.7026666666666667,
+    "recall_at_5": 0.798,
+    "recall_at_8": 0.866,
+    "recall_at_10": 0.8953333333333333
+  }
+}

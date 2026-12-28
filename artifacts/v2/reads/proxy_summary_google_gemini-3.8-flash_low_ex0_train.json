@@ -1,0 +1,12 @@
+{
+  "model_id": "google/gemini-3.8-flash",
+  "split": "train",
+  "reasoning_effort": "low",
+  "max_same_q_examples": 0,
+  "eval_rows": 1497,
+  "answer_check_acc": 0.9678929765886287,
+  "start_balance_usd": 0.9745735,
+  "end_balance_usd": 0.8560786,
+  "errors_total": 3,
+  "raw_map3": 0.782787797817858
+}
