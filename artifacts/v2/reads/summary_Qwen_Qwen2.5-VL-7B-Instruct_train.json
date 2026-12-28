@@ -1,0 +1,14 @@
+{
+  "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "split": "train",
+  "pilot": true,
+  "n_rows": 150,
+  "n_passes": 3,
+  "total_records": 450,
+  "json_parse_rate": 0.8644444444444445,
+  "answer_check_acc": 0.6735218508997429,
+  "answer_check_eval_n": 389,
+  "avg_latency_s": 40.20240444444445,
+  "raw_map3": 0.2488888888888889,
+  "eval_rows": 150
+}
