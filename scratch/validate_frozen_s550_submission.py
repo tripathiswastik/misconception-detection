@@ -5,10 +5,11 @@ Validates:
 2. Structure & Alignment: Row count (3,498), Column names (['trace_id', 'root_code']), ID sequence matching test.csv.
 3. Prediction Syntax: Exactly 3 space-separated tokens per row, 0 NaNs, 0 duplicates per row.
 4. Taxonomy Validity: All predicted tokens are members of the official 76-class taxonomy.
-5. Score Provenance: Canonical CV = 0.54214, Public LB = 0.55049 (Ref: 57885741).
-6. Operational Manifest Generation: Writes artifacts/submission_manifest_s550.json.
+5. Score Provenance: Canonical CV = 0.54214, Public LB = 0.55049 (Ref: 58084010).
+6. Operational Manifest Verification: Checks artifacts/submission_manifest_s550.json (use --write-manifest to rewrite).
 """
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -26,10 +27,18 @@ DATA_DIR = PROJECT_ROOT / "data"
 ART_DIR = PROJECT_ROOT / "artifacts"
 SUB_DIR = PROJECT_ROOT / "submissions"
 
-from src.data.taxonomy import TaxonomyManager
+from src.data.taxonomy import TaxonomyManager  # pyrefly: ignore[missing-import]  # shadowed by rogii-wellbore-curve-tracing/src in root search-path
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Validate frozen S550 champion submission.")
+    parser.add_argument(
+        "--write-manifest",
+        action="store_true",
+        help="Rewrite artifacts/submission_manifest_s550.json with a fresh UTC timestamp.",
+    )
+    args = parser.parse_args()
+
     print("=" * 115)
     print("OPERATIONAL FREEZING & INTEGRITY AUDIT: CHAMPION S550 SUBMISSION")
     print("=" * 115)
@@ -136,8 +145,9 @@ def main():
     print("  Status:            PASSED")
 
     # 5. Provenance, Operational Manifest, and Final Freeze
-    print("\n[Audit 5/5] Generating Operational Submission Manifest...")
-    manifest = {
+    print("\n[Audit 5/5] Verifying Operational Submission Manifest...")
+    manifest_path = ART_DIR / "submission_manifest_s550.json"
+    manifest: Dict[str, Any] = {
         "manifest_version": "1.0",
         "frozen_timestamp_utc": time.strftime("%Y-%m-%d %H:%M:%SZ", time.gmtime()),
         "champion_status": "FROZEN_FINAL_SUBMISSION",
@@ -205,11 +215,22 @@ def main():
         }
     }
 
-    manifest_path = ART_DIR / "submission_manifest_s550.json"
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=2)
+    if args.write_manifest or not manifest_path.exists():
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2)
+        status_label = "WRITTEN & VERIFIED"
+    else:
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            existing: Dict[str, Any] = json.load(f)
+        expected_body = {k: v for k, v in manifest.items() if k != "frozen_timestamp_utc"}
+        existing_body = {k: v for k, v in existing.items() if k != "frozen_timestamp_utc"}
+        assert existing_body == expected_body, (
+            f"Manifest mismatch at {manifest_path}; rerun with --write-manifest to regenerate."
+        )
+        status_label = "VERIFIED (existing manifest matches; unchanged)"
+
     print(f"  Manifest Path: {manifest_path}")
-    print("  Status:        WRITTEN & VERIFIED")
+    print(f"  Status:        {status_label}")
 
     print("\n" + "=" * 115)
     print("ALL 5 AUDIT GATES PASSED: S550 IS OFFICIALLY FROZEN AS CHAMPION")

@@ -1,6 +1,6 @@
 # Misconception Detection in K-12 Student Math Workings
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.7+](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![Public LB SOTA](https://img.shields.io/badge/Public%20LB-0.55049%20%F0%9F%8F%86-brightgreen.svg)](#-leaderboard-progression--milestones)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -30,7 +30,7 @@ An automated diagnostic AI system designed to analyze phone photographs of handw
 ## 🧠 Key Scientific Breakthroughs
 
 ### 1. The Rank-1 Integrity Law
-- In the public test set ($N=3,498$), exactly **$2,452$ traces ($70.10\%$)** have `root_code = NONE`.
+- The Rank-1-locked `0.54616`–`0.54799` models predicted **$2,452$ traces ($70.10\%$)** as Rank-1 `NONE` across the public test set ($N=3,498$). The active frozen `S550` submission (`0.55049`) predicts **$2,381$ traces ($68.07\%$)** as Rank-1 `NONE` after precision-gated promotion of 11 borderline rows.
 - Because MAP@3 weights Rank 1 at **$1.0$** and Rank 2 at **$0.5$**, flipping a correct Rank-1 prediction costs $-0.5$ net score.
 - We proved that unconstrained argmax allowed 6 borderline `NONE` swaps that cost $-0.00050$.
 - **Solution**: Strictly locking Rank 1 with 100% fidelity to the proven `0.54616` Champion guarantees zero degradation of 1.0-weight terms while enabling Ranks 2 & 3 to be safely promoted.
@@ -73,11 +73,12 @@ misconception-detection/
 │   ├── blend_rank1_locked_consensus_peak_submission.csv    # 0.54716
 │   ├── blend_rank1_locked_quad_champion_submission.csv     # 0.54716
 │   └── blend_m15_recalibrated_composite_triblend_448_submission.csv # 0.54616
-├── generate_rank1_locked_quad_champion.py   # Quad-Blend locked submission generator
-├── build_optimal_consensus_submission.py    # Consensus peak submission generator
-├── train_expanded_3500_arcface.py           # 5,000-sample Multimodal ArcFace trainer
-├── extract_pseudo_3500_pipeline.py          # High-throughput feature extractor
-├── state.json                               # Workspace A-SDLC state & telemetry
+├── artifacts/
+│   └── submission_manifest_s550.json    # Frozen S550 operational manifest
+├── scratch/
+│   └── validate_frozen_s550_submission.py # 5-gate integrity audit for S550
+├── FINAL_SUBMISSION_RECORD.md           # Frozen submission provenance & audit log
+├── state.json                           # Workspace A-SDLC state & telemetry
 └── pyproject.toml
 ```
 
@@ -86,24 +87,24 @@ misconception-detection/
 ## 🚀 Quickstart
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.7+
 - NVIDIA GPU with CUDA support (e.g., GTX 1050 4GB+)
 - PyTorch 2.0+
 
-### Setup & Reproducing Submissions
+### Setup & Verify Frozen Champion
 ```bash
 git clone https://github.com/tripathiswastik/misconception-detection.git
 cd misconception-detection
 pip install -e .
 ```
 
-### Run Evaluation & Submission Generators
+### Run Frozen S550 Integrity Audit
 ```bash
-# Generate the 0.54716 Champion Submissions:
-python generate_rank1_locked_quad_champion.py
+# Verify hashes, row alignment, syntax, taxonomy codes, and manifest (check-only):
+python scratch/validate_frozen_s550_submission.py
 
-# Generate the Optimal Consensus Peak:
-python build_optimal_consensus_submission.py
+# Regenerate artifacts/submission_manifest_s550.json if needed:
+python scratch/validate_frozen_s550_submission.py --write-manifest
 ```
 
 ---
@@ -132,5 +133,5 @@ This project is licensed under the [MIT License](LICENSE).
 ---
 
 ## 🏷️ Repository Metadata & Topic Tags
-- **About Description**: Automated multimodal diagnostic system detecting root misconceptions in K-12 math workings (Kaggle SOTA 0.54716 MAP@3).
+- **About Description**: Automated multimodal diagnostic system detecting root misconceptions in K-12 math workings (Kaggle SOTA 0.55049 MAP@3).
 - **Core Topics**: `deep-learning` `pytorch` `computer-vision` `multimodal` `arcface` `convnext` `swin-transformer` `ocr` `kaggle-competition` `pedagogical-ai`

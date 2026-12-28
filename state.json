@@ -92,7 +92,7 @@
         "unseen_oof_map3": 0.52424,
         "public_leaderboard_map3": 0.55049,
         "cv_delta_vs_baseline": "+0.00170",
-        "top1_none_rate": "70.10% (2,452 / 3,498)",
+        "top1_none_rate": "68.07% (2,381 / 3,498)",
         "precision_gated_flips": "11 rows (0.31%)",
         "status": "ACTIVE_SOTA_CHAMPION_ALL_TIME_PEAK_RECORD"
       },
