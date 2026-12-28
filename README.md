@@ -3,6 +3,7 @@
 [![Python 3.7+](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![Public LB SOTA](https://img.shields.io/badge/Public%20LB-0.55049%20%F0%9F%8F%86-brightgreen.svg)](#-leaderboard-progression--milestones)
+[![v2 Canonical CV](https://img.shields.io/badge/v2%20CV-0.79991%20MAP%403-blue.svg)](#-v2-track-0800-canonical-5-fold-cv)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/Author-Swastik%20Tripathi-blueviolet.svg)](https://github.com/tripathiswastik)
 
@@ -24,6 +25,26 @@ An automated diagnostic AI system designed to analyze phone photographs of handw
 | 8 | `blend_transductive_champion_448` | `0.54599` | Baseline Peak | Question-Conditioned Transductive Prior (+20% R2/R3) |
 | 9 | `blend_m15_recalibrated_pseudo` | `0.54566` | Semi-Supervised | 620-trace Knowledge Injection |
 | 10 | `baseline_text_diagnoser` | `0.40949` | Phase 1 Benchmark | Word + Char N-gram TF-IDF with SGD Log Loss |
+
+---
+
+## 🚀 v2 Track (`0.800` Canonical 5-Fold CV)
+
+Built under `src/v2/` to break past the `0.55049` multimodal ceiling toward `MAP@3 >= 0.75` (`test.csv` run queued for the next daily free Kaggle Benchmarks quota refill):
+
+- **Design**: Dual-image (question diagram + student work) **analysis-before-naming** JSON reader (`google/gemini-3.8-flash`, `low` effort, example-free) combined with frozen `S550` via **Product of Experts (PoE)**, clipped **Saerens EM** (`damping=0.5`, `min_cnt=5`), and binary per-question masking (`unseen_penalty=0.90`, `NONE` exempt).
+- **Prefix caching**: Static taxonomy block placed before images (`~8×` cheaper input tokens) with `MAX_TOKENS=8192` and `ROW_START`/`ROW_END` multi-day batching in [kaggle_benchmarks_proxy_reader.py](src/v2/kaggle_benchmarks_proxy_reader.py).
+
+| Pipeline (`data/splits.json`, `N=1,500`, 5-fold strict in-fold) | Comp MAP@3 | Seen | Unseen | Hard | R@10 | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `S550` raw (`oof_p_s550.npy`) | `0.53939` | — | — | `0.29095` | `0.8953` | Frozen Public LB champion (`0.55049` LB) |
+| `G38` raw (`google/gemini-3.8-flash`, `low`, `ex0`) | `0.78243` | `0.78277` | `0.77475` | `0.71360` | `0.9447` | `1,497/1,500` rows, `96.79%` answer-check acc |
+| `POE 0.30 S550 + 0.70 G38` + clipped Saerens (`d=0.5`, `p=0.90`) | **`0.79991`** | `0.80050` | `0.78687` | `0.70881` | **`0.9813`** | Beats linear blend (`0.78284`) by `+0.01707` |
+| `POE 0.25 S550 + 0.75 G38^0.7` + clipped Saerens (`d=0.5`, `p=0.90`) | `0.80077` | `0.80112` | `0.79293` | — | — | Best power-scaled CV (`0.80171` full-train cal) |
+| `google/gemma-4-31b-it` (rejected pilot, `140` common rows) | `0.77738` | — | — | `0.72917` | `0.8286` | `G38` hit `0.85119` (`rare=0.9167` vs `0.5938`) |
+
+- **Error autopsy**: On `POE 0.30/0.70` (`0.79991`), `NONE` binary accuracy is `94.9%` (`37/506` false non-NONE, `39/994` false NONE), `Recall@10` is `98.13%`, `141/169` complete misses already contain the true code inside Top-10, and **`81.6%` of Rank-1 errors (`336/412`)** are non-NONE naming confusions. Raw `G38` biases driving those confusions: `WOP-01` over-predicted (`115` vs `57`), `FRM-01` under-predicted (`24` vs `57`), `EXP-04 ↔ EXP-07` (`21×`), `NONE → ANS-01` (`14×`).
+- **Rejected calibration**: In-fold 76-parameter L2 log-linear bias overfit rare classes (`<= 0.79920`, hurting `hard` and `unseen`).
 
 ---
 
@@ -67,7 +88,21 @@ misconception-detection/
 │   ├── diagnoser/                       # Stage 2: Adaptive Prior & text diagnosers
 │   ├── metrics/
 │   │   └── map3.py                      # Verified MAP@3 competition metric
-│   └── api/                             # FastAPI diagnostic REST service
+│   ├── api/                             # FastAPI diagnostic REST service
+│   └── v2/                              # v2 dual-image VLM reader + calibration pipeline
+│       ├── eval_harness.py              # Canonical 5-fold CV & cluster bootstrap evaluator
+│       ├── calibration.py               # Clipped Saerens EM & binary per-Q mask
+│       ├── kaggle_benchmarks_proxy_reader.py # Prefix-cached batched Model Proxy reader
+│       ├── build_v2_submission.py       # PoE blender & 5-gate submission validator
+│       ├── reader_multipass.py          # GPU multi-pass Qwen2.5-VL reader
+│       ├── gemini_reader.py             # Direct Gemini REST reader
+│       ├── openai_compat_reader.py      # OpenAI-compatible REST reader
+│       ├── shortlist_judge.py           # Top-K disambiguation judge
+│       ├── build_taxonomy_cards.py      # Offline teacher-usage card builder
+│       ├── taxonomy_prompt.py           # Taxonomy prompt formatter
+│       └── kaggle_runner.py             # Kaggle kernel CLI wrapper
+├── tests/
+│   └── test_v2_phase0.py                # 6 unit tests for v2 calibration, masking & parsing
 ├── submissions/
 │   ├── blend_sota550_precision_gated_submission.csv        # SOTA 0.55049 (All-Time Peak Champion 🏆)
 │   ├── blend_rank1_locked_consensus_peak_submission.csv    # 0.54716
@@ -105,6 +140,12 @@ python scratch/validate_frozen_s550_submission.py
 
 # Regenerate artifacts/submission_manifest_s550.json if needed:
 python scratch/validate_frozen_s550_submission.py --write-manifest
+
+# Build & 5-gate validate a v2 PoE submission once test probs are downloaded:
+python -m src.v2.build_v2_submission \
+  --model artifacts/v2/test_p_s550.npy=0.30 \
+  --model artifacts/v2/reads/proxy_probs_google_gemini-3.8-flash_low_ex0_test.npy=0.70 \
+  --damping 0.5 --min-cnt 5 --unseen-penalty 0.90
 ```
 
 ---
@@ -133,5 +174,5 @@ This project is licensed under the [MIT License](LICENSE).
 ---
 
 ## 🏷️ Repository Metadata & Topic Tags
-- **About Description**: Automated multimodal diagnostic system detecting root misconceptions in K-12 math workings (Kaggle SOTA 0.55049 MAP@3).
+- **About Description**: Automated multimodal diagnostic system detecting root misconceptions in K-12 math workings (Public LB `0.55049` frozen S550; v2 canonical CV `0.79991`–`0.80077` MAP@3).
 - **Core Topics**: `deep-learning` `pytorch` `computer-vision` `multimodal` `arcface` `convnext` `swin-transformer` `ocr` `kaggle-competition` `pedagogical-ai`
