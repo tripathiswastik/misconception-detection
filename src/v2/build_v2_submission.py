@@ -22,6 +22,7 @@ from src.v2.calibration import (  # pyrefly: ignore[missing-import]
     saerens_align,
 )
 from src.v2.eval_harness import load_canonical_data  # pyrefly: ignore[missing-import]
+from src.v2.proxy_shortlist_judge import combine_judge_with_h1b  # pyrefly: ignore[missing-import]
 
 DEFAULT_OUT_CSV = PATHS.project_root / "submissions" / "v2" / "blend_v2_target075_submission.csv"
 DEFAULT_MANIFEST = PATHS.project_root / "artifacts" / "v2" / "submission_manifest_v2.json"
@@ -100,6 +101,14 @@ def main() -> None:
         required=True,
         help="Repeatable 'path/to/test_probs.npy=weight' specification.",
     )
+    parser.add_argument(
+        "--power",
+        action="append",
+        default=[],
+        help="Optional per-model exponent 'index=alpha' (0-based, e.g. '1=0.7' for G38^0.7).",
+    )
+    parser.add_argument("--judge", default="", help="Optional 'path/to/judge_probs.npy=weight' for H1b blend.")
+    parser.add_argument("--judge-conf", default="", help="Optional path to judge_conf.npy (1.0 agree, 0.5 disagree).")
     parser.add_argument("--damping", type=float, default=0.5, help="Saerens EM damping in [0, 1].")
     parser.add_argument("--min-cnt", type=int, default=5, help="Skip Saerens scaling on rare classes below count.")
     parser.add_argument("--unseen-penalty", type=float, default=0.90, help="Binary per-question unseen-code multiplier.")
@@ -111,17 +120,41 @@ def main() -> None:
     valid_codes = set(classes)
     specs = _parse_weighted_specs(args.model)
 
+    powers: Dict[int, float] = {}
+    for raw_p in args.power:
+        idx_s, alpha_s = raw_p.split("=", 1)
+        powers[int(idx_s)] = float(alpha_s)
+
     matrices: List[np.ndarray] = []
     weights: List[float] = []
-    for path, w in specs:
-        arr = np.load(path)
+    for m_idx, (path, w) in enumerate(specs):
+        arr = np.load(path).astype(np.float64)
         expected = (len(test_df), len(classes))
         if arr.shape != expected:
             raise ValueError(f"{path} has shape {arr.shape}, expected {expected}")
+        if m_idx in powers:
+            alpha = powers[m_idx]
+            arr = np.power(np.maximum(arr, 1e-6), alpha)
+            arr = arr / np.maximum(np.sum(arr, axis=1, keepdims=True), 1e-12)
         matrices.append(arr)
         weights.append(w)
 
     blended = combine_poe(matrices, weights)
+
+    judge_meta: Optional[Dict[str, Any]] = None
+    if args.judge:
+        j_spec = _parse_weighted_specs([args.judge])[0]
+        j_probs = np.load(j_spec[0]).astype(np.float64)
+        if args.judge_conf:
+            j_conf = np.load(Path(args.judge_conf)).astype(np.float64)
+        else:
+            j_conf = (np.sum(j_probs, axis=1) > 0.0).astype(np.float64)
+        s550_ref = matrices[0]
+        reader_ref = matrices[1] if len(matrices) > 1 else matrices[0]
+        blended = combine_judge_with_h1b(
+            blended, j_probs, j_conf, s550_ref, reader_ref, base_weight=j_spec[1]
+        )
+        judge_meta = {"path": str(j_spec[0]), "weight": j_spec[1], "conf_path": args.judge_conf}
 
     y_train = train_df["root_code"].fillna(LABEL_NONE).astype(str).tolist()
     counts = np.array([y_train.count(c) for c in classes], dtype=np.float64)
@@ -158,7 +191,8 @@ def main() -> None:
 
     audit = validate_submission_csv(out_csv, test_df, valid_codes)
     manifest: Dict[str, Any] = {
-        "models": [{"path": str(p), "weight": w} for p, w in specs],
+        "models": [{"path": str(p), "weight": w, "power": powers.get(i, 1.0)} for i, (p, w) in enumerate(specs)],
+        "judge": judge_meta,
         "calibration": {
             "saerens_damping": args.damping,
             "min_cnt": args.min_cnt,

@@ -1,0 +1,602 @@
+{
+  "ALG-01": {
+    "name": "Letter as object",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ALGEBRA",
+    "train_count": 1,
+    "usage_card": "**Teacher‑usage card (ALG‑01):**  \nWhen a student writes 2a"
+  },
+  "ALG-02": {
+    "name": "Conjoining unlike terms",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ALGEBRA",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (ALG‑02 – Conjoining unlike terms)**  \nStudents often “combine” unlike terms by adding coefficients, e.g., turning 2 + 3x into 5x. Emphasize that only like terms (same variable and exponent) may be combined; the constant 2 must stay separate from the 3x.  \n\n**Do NOT confuse with:** the legitimate simplification of like terms such as 2x + 3x = 5x."
+  },
+  "ALG-03": {
+    "name": "Operating on unlike terms",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ALGEBRA",
+    "train_count": 2,
+    "usage_card": "**Teacher‑usage card**  \nWhen students add or subtract expressions, check that they only combine terms that have exactly the same variable part and exponent. If they try to merge coefficients of different variables, radicals, or powers, prompt them to keep each distinct term separate before simplifying.  \n\n**Do NOT confuse with** – this is not the same as correctly combining *like* terms that share the same variable and exponent."
+  },
+  "ALG-04": {
+    "name": "Incomplete distribution",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ALGEBRA",
+    "train_count": 23,
+    "usage_card": "**Teacher‑Usage Card (ALG‑04 – Incomplete Distribution)**  \nWhen a multiplier or parentheses are present, remind students that the multiplier must be applied to *every* term inside the parentheses; e.g., 2(x + 3) → 2x + 6, not 2x + 3. Use quick “check‑each‑term” prompts (“Did you multiply the 2 by the 3?”) before they simplify or factor expressions.  \n\n**Do NOT confuse with**: forgetting to distribute a negative sign (e.g., –(x + 2) → –x – 2) – that is a sign‑error, not the incomplete distribution of a non‑unit multiplier."
+  },
+  "ALG-05": {
+    "name": "Unbalanced equation",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ALGEBRA",
+    "train_count": 8,
+    "usage_card": "**Teacher‑usage card (ALG‑05 – Unbalanced equation)**  \nWhen an operation (e.g., multiplying, adding, or dividing) is applied to only one side of an equation, the equality is broken and the solution will be incorrect; remind students to perform the same operation on *both* sides. Model the step explicitly (e.g., “multiply **both** sides by 5”) and have students write the full transformed equation before simplifying.\n\n**Do NOT confuse with:** treating a term that is *already* combined on one side as a separate “side” operation (e.g., moving a term across the equals sign without changing the other side)."
+  },
+  "ALG-06": {
+    "name": "Moving terms without changing sign/operation",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ALGEBRA",
+    "train_count": 18,
+    "usage_card": "**Teacher‑Usage Card (ALG‑06)**  \nWhen a student moves a term across the equals sign, they must change its operation (e.g., + becomes –, × becomes ÷). Prompt them to rewrite the step explicitly, showing the sign flip, before simplifying the equation.\n\n**Do NOT confuse with** – forgetting to distribute a negative sign inside parentheses; ALG‑06 concerns only transposing whole terms, not expanding or factoring."
+  },
+  "ANG-01": {
+    "name": "Parallel-line angle relations",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "GEOMETRY",
+    "train_count": 28,
+    "usage_card": "**Teacher‑Usage Card (ANG‑01 – Parallel‑line angle relations)**  \nWhen students write α + β = 180° for angles that are actually corresponding or alternate, prompt them to check the positions of the angles relative to the transversal; if the angles occupy matching corners (same orientation) they are equal, not supplementary. Emphasize drawing a quick “corner‑match” diagram and using the rule “corresponding = alternate = equal; same‑side interior = supplementary.”  \n\n**Do NOT confuse with:** treating vertical angles as supplementary."
+  },
+  "ANG-02": {
+    "name": "Angle-sum misapplied",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "GEOMETRY",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card – ANG‑02 (Angle‑sum misapplied)**  \nWhen students set the sum of side lengths equal to 180° (or 360°) they are confusing linear measures with angle measures; intervene by asking them to state what quantity the “sum of angles” refers to and to write the correct angle‑sum theorem for triangles (180°) or quadrilaterals (360°). Emphasize that side lengths are added for perimeter calculations, not for angle sums, and have them check units (cm vs. degrees) before forming an equation.\n\n**Do NOT confuse with:** the misconception of assuming all triangles are equilateral."
+  },
+  "ANS-01": {
+    "name": "Stopped at an intermediate quantity / wrong answer form",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 57,
+    "usage_card": "**Teacher‑Usage Card (ANS‑01 – Stopped at an intermediate quantity / wrong answer form)**  \nWhen grading, check that the student not only finds the correct intermediate value (e.g., a simplified fraction, a solved variable, or a conversion) but also carries it through to the final quantity asked (e.g., subtracting, converting units, or expressing as a decimal). Prompt students to “finish the problem” by applying the intermediate result to the last step; award partial credit for the correct intermediate work but deduct for the missing final conversion.  \n\n**Do NOT confuse with:** a simple arithmetic slip or sign error; ANS‑01 specifically concerns stopping before the final required transformation, not a mis‑calculation of the intermediate step."
+  },
+  "ANS-02": {
+    "name": "Misidentifies the role of a computed value (over-answers, or confuses a 'change' with a 'total')",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 21,
+    "usage_card": "**Teacher‑Usage Card (ANS‑02)**  \nStudents treat a value that already answers the question (e.g., a total, a difference, or an exponent) as an intermediate result and apply extra operations, or they swap the real‑world meaning of a computed quantity with another quantity in the same problem. Prompt them to pause, label the meaning of each number (“total,” “change,” “difference,” etc.), and ask whether the asked‑for quantity has already been obtained before proceeding.  \n\n**Do NOT confuse with:** This is not simply a calculation error; it is a mis‑identification of the role or meaning of a computed value."
+  },
+  "CAL-01": {
+    "name": "Simple arithmetic/copy slip",
+    "nature": "careless",
+    "severity": "minor",
+    "section": "CROSS-STRAND",
+    "train_count": 57,
+    "usage_card": "**Teacher‑Usage Card (CAL‑01)**  \nA CAL‑01 error is a single‑step slip—mis‑copying a number, writing the wrong digit, or swapping a sign—while the underlying arithmetic operation is correct. It signals careless transcription rather than a conceptual misunderstanding, so brief corrective feedback (e.g., “Check the number you wrote down”) is sufficient.\n\n**Do NOT confuse with** – this is not a multi‑step procedural mistake (OPS‑01) or a sign‑handling error (INT‑04)."
+  },
+  "CHK-01": {
+    "name": "Impossible result not recognized",
+    "nature": "conceptual",
+    "severity": "minor",
+    "section": "CROSS-STRAND",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (CHK‑01 – Impossible Result Not Recognized)**  \nWhen a student leaves an out‑of‑range numerical result (e.g., probability > 1, correlation > 1, or a negative length) unchanged, prompt them to compare the result against the domain constraints of the concept before accepting it. Use a quick “Is this value possible?” check‑list (0 ≤ probability ≤ 1, |correlation| ≤ 1, lengths ≥ 0) to catch the error early.  \n\n**Do NOT confuse with:** the “mis‑interpreted zero” error (PRO‑03), where a valid zero is mistakenly treated as impossible."
+  },
+  "COR-01": {
+    "name": "Coordinates swapped",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "GEOMETRY",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (COR‑01 – Coordinates Swapped)**  \nWhen a student writes a point as \\((y,x)\\) instead of \\((x,y)\\), mark the error as COR‑01 and prompt them to re‑order the coordinates, emphasizing that the first entry is always the horizontal (x) value and the second is the vertical (y) value. Use a quick “swap‑check”: have the student plot the original point, then plot the swapped point and compare positions to see the mistake.  \n\n**Do NOT confuse with:** a sign‑error misconception (e.g., reflecting over an axis) – that changes the value of a coordinate, not its order."
+  },
+  "Dec-01": {
+    "name": "\"Longer is larger\"",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Decimals",
+    "train_count": 6,
+    "usage_card": "**Teacher‑usage card (Dec‑01 – “Longer is larger”)**  \nStudents compare decimals by counting the total number of digits after the decimal point, treating the digits as a whole‑number string (e.g., thinking 0.308 > 0.35 because “308” has three digits versus “35” with two). Correct this by explicitly padding each decimal to the same number of places (e.g., 0.308 = 0.308, 0.35 = 0.350) and then comparing digit‑by‑digit from left to right.\n\n**Do NOT confuse with** – this is not the “larger numerator means larger fraction” misconception; it specifically involves misreading the length of the decimal expansion as a size cue."
+  },
+  "Dec-02": {
+    "name": "Decimal place-value error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Decimals",
+    "train_count": 15,
+    "usage_card": "**Teacher‑usage card (Dec‑02 – Decimal place‑value error)**  \nStudents misplace the decimal point or treat the “,00” cents as whole‑number digits, turning 15 000,00 into 1 500 000 or writing 10.368 as 10368. Emphasize aligning digits by place value before adding, subtracting, multiplying, or converting to fractions, and always mark the decimal comma in the final answer.  \n\n**Do NOT confuse with** a simple “forget‑to‑write‑the‑zero” slip; this code captures systematic mis‑alignment that changes the magnitude of the result."
+  },
+  "EXP-01": {
+    "name": "Power = base × exponent",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Operation Properties, Powers, Ratios",
+    "train_count": 13,
+    "usage_card": "**Teacher‑Usage Card (EXP‑01 – Power = base × exponent)**  \nStudents often read “\\(a^b\\)” as “\\(a\\) times \\(b\\)” (e.g., \\(3^4 = 3×4\\)) instead of recognizing it as repeated multiplication of the base \\(a\\) by itself \\(b\\) times; this leads to major conceptual errors in any problem involving exponents, especially in Grade 7. Prompt learners to rewrite the expression as a product of the base repeated \\(b\\) times (e.g., \\(3^4 = 3·3·3·3\\)) and compare the result with the erroneous “base × exponent” calculation.  \n\n**Do NOT confuse with:** interpreting the exponent as a multiplier (base × exponent) rather than as the count of repeated factors."
+  },
+  "EXP-02": {
+    "name": "Product-of-powers rule misused",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Operation Properties, Powers, Ratios",
+    "train_count": 14,
+    "usage_card": "**Teacher‑Usage Card (EXP‑02 – Product‑of‑Powers Misuse)**  \nWhen multiplying like bases, add the exponents: \\(a^{m}\\times a^{n}=a^{m+n}\\). Do **not** multiply the exponents; the product‑of‑exponents rule applies only to a power raised to a power \\((a^{m})^{n}=a^{mn}\\).  \n\n**Do NOT confuse with** the power‑of‑a‑power rule \\((a^{m})^{n}=a^{mn}\\)."
+  },
+  "EXP-03": {
+    "name": "Square of a sum",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Operation Properties, Powers, Ratios",
+    "train_count": 5,
+    "usage_card": "**Teacher‑Usage Card (EXP‑03 – Square of a Sum)**  \nWhen students expand \\((a+b)^2\\) they often drop the middle term and write \\(a^2+b^2\\). Prompt them to apply the perfect‑square formula \\((a+b)^2 = a^2 + 2ab + b^2\\) and check the sign of the linear term, especially with negatives (e.g., \\((2a-1)^2\\)).  \n\n**Do NOT confuse with**: the rule \\((a+b)(a-b)=a^2-b^2\\), which is a difference of squares, not the expansion of a single square."
+  },
+  "EXP-04": {
+    "name": "Roots/fractional exponents",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 47,
+    "usage_card": "**Teacher‑usage card (EXP‑04 – Roots / Fractional exponents)**  \nStudents often treat √(a + b) as √a + √b or rewrite a^(m/n) as ⁿ√(aᵐ) without simplifying the radical, leading to incorrect algebraic manipulation and loss of factors. Emphasize that a radical encloses the entire radicand, apply the rule √(uv)=√u·√v only when u and v are perfect‑square factors, and convert a^(m/n) to (ⁿ√a)^m = a^{m/n} before any further operations.  \n\n**Do NOT confuse with:** “Misapplying the distributive property over addition inside a radical” (e.g., √a + √b = √(a + b))."
+  },
+  "EXP-05": {
+    "name": "Zero exponent rule misapplied",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 1,
+    "usage_card": "**EXP‑05 – Zero Exponent Misapplied**  \nWhen students simplify a⁰, explicitly state that any non‑zero base raised to the zero power equals 1, not a or 0. Reinforce the rule with a quick check (e.g., 2⁰ = 1) and link it to the law aᵐ·aⁿ = aᵐ⁺ⁿ to show why"
+  },
+  "EXP-06": {
+    "name": "Exponential equation not resolved by equating exponents",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 8,
+    "usage_card": "**Teacher‑Usage Card (EXP‑06)**  \nWhen a student rewrites an exponential equation with a common base (e.g., \\(a^{x}=a^{y}\\)) but then stalls, repeats the expression, or manipulates it without setting the exponents equal, intervene by prompting “Now that the bases match, what must be true about the exponents?” and model the step \\(x = y\\) before proceeding to solve. Use a quick “exponent‑equals‑exponent” checklist to reinforce that this final step is required for any same‑base equation.  \n\n**Do NOT confuse with:** treating the exponent itself as a separate expression or solving the equation by unrelated operations (e.g., using logarithms before the bases are matched)."
+  },
+  "EXP-07": {
+    "name": "Surd multiplication/simplification error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Operation Properties, Powers, Ratios",
+    "train_count": 25,
+    "usage_card": "**Teacher‑Usage Card (EXP‑07)**  \nStudents often multiply or combine radicals incorrectly, e.g., writing √a · √b = √(a + b) or leaving √(ab) unsimplified (e.g., 9√25 → 45). Emphasize the rule √a · √b = √(ab) and then factor out perfect squares from the radicand until no square factors remain.  \n\n**Do NOT confuse with** – this error is not a “missing rationalization” mistake; it specifically involves the multiplication/simplification of surds, not the process of removing radicals from denominators."
+  },
+  "FRA-01": {
+    "name": "Adding tops and bottoms",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Fractions",
+    "train_count": 7,
+    "usage_card": "**Teacher‑Usage Card (FRA‑01 – Adding tops and bottoms)**  \nWhen a student writes \\(\\frac{a}{b}+\\frac{c}{d} = \\frac{a+c}{b+d}\\), intervene immediately: ask them to find a common denominator before adding numerators, and model the step‑by‑step conversion of each fraction to that denominator. Use visual fraction strips or area models to show why the whole parts (denominators) cannot be added together.  \n\n**Do NOT confuse with:** this error is not a “simplify‑then‑add” mistake; it is the distinct misconception of adding numerators and denominators directly without a common denominator."
+  },
+  "FRA-02": {
+    "name": "Bigger denominator = bigger fraction",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Fractions",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (FRA‑02)**  \nStudents often think a fraction with the larger denominator is larger because “bigger numbers mean bigger values.” Prompt them to compare fractions by finding a common denominator or converting to decimals, emphasizing that a larger denominator actually makes each part smaller.  \n\n**Do NOT confuse with:** the misconception that a larger *numerator* makes a fraction larger."
+  },
+  "FRA-03": {
+    "name": "Division without inverting",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Fractions",
+    "train_count": 3,
+    "usage_card": "**Teacher‑Usage Card (FRA‑03 – Division without Inverting)**  \nWhen a problem contains “÷” or “:” with a fractional or exponential divisor, remind students to rewrite the operation as multiplication by the reciprocal before simplifying; e.g., \\( \\frac{8}{3}\\div\\frac12 = \\frac{8}{3}\\times2\\). Emphasize that the divisor itself never stays in the denominator—its numerator and denominator must be swapped, then the resulting fraction is multiplied.\n\n**Do NOT confuse with**: confusing “÷” with “×” when the divisor is a whole number; FRA‑03 specifically concerns failing to invert a *fractional* or *exponential* divisor."
+  },
+  "FRA-04": {
+    "name": "Cancelling non-factors",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Fractions",
+    "train_count": 7,
+    "usage_card": "**Teacher‑usage card (FRA‑04 – Cancelling non‑factors)**  \nWhen students “simplify” a fraction, watch for them crossing out a digit, coefficient, or term that appears in both the numerator and denominator but is not a common factor of the whole expression (e.g., cancelling the 5 in 35/15 or the 2 in 2√5 / 2). Prompt them to factor each entire numerator and denominator first; only factors that divide every term of the whole expression may be cancelled.  \n\n**Do NOT confuse with:** confusing this error with legitimate cancellation of a common factor that divides every term of the numerator and denominator."
+  },
+  "FRA-05": {
+    "name": "Mixed-to-improper fraction conversion error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Fractions",
+    "train_count": 8,
+    "usage_card": "**Teacher‑Usage Card (FRA‑05 – Mixed‑to‑Improper Conversion Error)**  \nWhen a student rewrites a mixed number, check that they use the formula \\((\\text{whole} \\times \\text{denominator}) + \\text{numerator}\\) over the original denominator; common slips are multiplying the whole by both numerator and denominator or dropping the whole part entirely. Prompt the student to label each part (whole, numerator, denominator) before converting, and have them verify the result by adding the whole number back to the fraction.  \n\n**Do NOT confuse with:** a mistake that adds the whole number to the fraction instead of converting it to an improper fraction."
+  },
+  "FRA-06": {
+    "name": "Fraction addition procedure applied to a multiplication problem",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Fractions",
+    "train_count": 13,
+    "usage_card": "**Teacher‑usage card (FRA‑06)**  \nWhen a problem asks for “of” or a product of fractions, remind students to multiply the numerators together and the denominators together; do **not** look for a common denominator or add the fractions first. If several fractions are chained, have them write each multiplication step explicitly to avoid dropping a factor.  \n\n**Do NOT confuse with** – this error is not the same as simply adding unlike fractions; it is the mistaken use of addition‑style procedures in a multiplication context."
+  },
+  "FRM-01": {
+    "name": "Wrong formula chosen / recalled incompletely",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 57,
+    "usage_card": "**Teacher‑Usage Card (FRM‑01)**  \nWhen a student selects the correct topic but applies the wrong formula variant—e.g., using the two‑point slope instead of the regression slope, forgetting the square‑root in correlation, mixing IQR with quartile deviation, or computing a statistic on a total rather than on each data point—record FRM‑01 (procedural, major, grades 7‑11). If a discipline‑specific code exists (STA‑01, MEA‑04, etc.), use that instead; otherwise default to FRM‑01.  \n\n**Do NOT confuse with:** FRM‑01 is not a conceptual misunderstanding of the underlying concept, but a procedural error in recalling or applying the appropriate formula."
+  },
+  "FUN-01": {
+    "name": "f(x) notation misread",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 15,
+    "usage_card": "**Teacher‑usage card (FUN‑01)**  \nStudents often read f(x) as the product f × x, so they substitute x for the whole function or treat the parentheses as a multiplier. Emphasize that f(x) means “the value of the function f when the input is x,” and model the step‑by‑step substitution for several examples.  \n\n**Do NOT confuse with** – this is not the same as the notation for a product of two variables (e.g., f·x) or the evaluation of a constant times x."
+  },
+  "GEO-01": {
+    "name": "Shape properties confused",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "GEOMETRY",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (GEO‑01 – Shape‑Property Confusion)**  \nWhen a student classifies a quadrilateral as a rectangle simply because it has two pairs of parallel sides and opposite sides equal, prompt them to list *all* defining properties of a rectangle (four right angles) and compare them to the given attributes. Use a side‑by‑side diagram to highlight which properties are necessary versus merely sufficient, and ask the student to revise the classification accordingly.\n\n**Do NOT confuse with:** GEO‑02 (confusing shape categories, e.g., calling a trapezoid a triangle)."
+  },
+  "INT-01": {
+    "name": "Comparing negatives",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Integers",
+    "train_count": 1,
+    "usage_card": "**Teacher‑usage card (INT‑01 – Comparing negatives)**  \nStudents often compare negatives by ignoring the sign and applying whole‑number logic, e.g., claiming –5 > –2 because 5 > 2. Use a number‑line visual or the “left‑most point is smaller” rule to reinforce that more negative numbers are always less.  \n\n**Do NOT confuse with**: the error of thinking"
+  },
+  "INT-02": {
+    "name": "Multiplication sign rules",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Integers",
+    "train_count": 10,
+    "usage_card": "**Teacher‑Usage Card (INT‑02 – Multiplication Sign Rules)**  \n- Emphasize that the product of two negatives is **positive** and that any product involving a negative factor is **negative**; use concrete number‑line or “sign‑arrow” visuals to reinforce the rule.  \n- When checking work, have students rewrite each multiplication step with explicit signs (e.g., “‑6 × ‑4 = (+24)”) before proceeding to addition or division.\n\n**Do NOT confuse with:** the rule for multiplying **fractions** (e.g., “multiply numerators and denominators”) – it does not override the sign‑rule for integers."
+  },
+  "INT-03": {
+    "name": "Subtracting a negative",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Integers",
+    "train_count": 12,
+    "usage_card": "**Teacher‑Usage Card (INT‑03 – Subtracting a Negative)**  \nWhen a problem contains “‑ (‑b)”, explicitly rewrite it as “+ b” before performing any arithmetic; model the step “a − (‑b) → a + b” and have students check the sign change each time. Use quick “sign‑flip” checks (e.g., “subtracting a negative is the same as adding its opposite”) on worksheets and exit tickets to catch the error early.  \n\n**Do NOT confuse with**: the rule for adding a negative number (a + (‑b) = a − b)."
+  },
+  "INT-04": {
+    "name": "Sign handling in integer +/−",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Integers",
+    "train_count": 39,
+    "usage_card": "**Teacher‑usage card (INT‑04 – Sign handling in integer + / −)**  \nWhen a subtraction problem is written as “‑a ‑ b”, remind students that the second minus sign is not a “double‑negative” but a subtraction of a negative: rewrite it as “‑a + (‑b)” or reverse the order (‑b − a) before combining signs. Emphasize the rule “subtracting a negative = adding its absolute value” and have them check the sign of the final result with a number line or real‑world context (e.g., depth below sea level).  \n\n**Do NOT confuse with:** treating the dropped minus sign as a typographical error rather than a systematic sign‑handling mistake."
+  },
+  "INV-01": {
+    "name": "Inverse function property/computation error",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 10,
+    "usage_card": "**Teacher‑usage card (INV‑01)**  \nWhen a problem asks for the input \\(x\\) that makes \\(f^{-1}(x)=a\\), students must use the definition \\(f^{-1}(a)=b\\iff f(b)=a\\) directly, not first solve for the whole inverse function; any algebra that derives \\(f^{-1}(x)\\) incorrectly or swaps the roles of \\(x\\) and \\(a\\) triggers this code. Mark the response as a major conceptual error for Grade 11.\n\n**Do NOT confuse with**: simple algebraic mistakes that ignore the inverse‑function shortcut (e.g., solving \\(f(x)=a\\) instead of using \\(f^{-1}(a)=x\\))."
+  },
+  "KPF-01": {
+    "name": "KPK vs FPB (LCM vs GCF) concept confused",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 25,
+    "usage_card": "**Teacher‑Usage Card (KPF‑01)**  \nStudents repeatedly swap the contexts for LCM (KPK) and GCD (FPB): they apply the GCD to periodic‑event problems (e.g., syncing clocks) or the LCM to equal‑grouping/fair‑division problems (e.g., packing items), even though the procedural steps they follow are correct. Prompt them to first identify the real‑world scenario—repeating cycles vs. equal groups—before choosing the algorithm.  \n\n**Do NOT confuse with:** Confusing LCM/GCD with “finding a common multiple” or “finding a common factor” without first classifying the problem type."
+  },
+  "KPF-02": {
+    "name": "Off-by-one when counting periodic occurrences (LCM word problems)",
+    "nature": "procedural",
+    "severity": "minor",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 13,
+    "usage_card": "**Teacher‑Usage Card (KPF‑02)**  \nWhen a problem asks for the N‑th simultaneous occurrence, remind students that the shared starting instant counts as the first occurrence; the LCM gives the *interval* between occurrences, so add the interval (N‑1) times, not N times. Use a timeline or table to label “0 = today” and then step forward (N‑1) intervals to avoid the off‑by‑one error.\n\n**Do NOT confuse with** – this is not a mistake in finding the LCM itself, but an error in counting how many LCM intervals have elapsed."
+  },
+  "KPF-03": {
+    "name": "Omits a given number when finding FPB/KPK of 3+ numbers",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 6,
+    "usage_card": "**Teacher‑Usage Card (KPF‑03 – Omits a given number when finding FPB/KPK of 3+ numbers)**  \nWhen students compute the greatest common factor or least common multiple of three or more numbers, check that every listed number appears in the factor or multiple tables; a correct solution must use *all* given numbers, not just a convenient subset. Prompt students to verify each original number divides the proposed FPB/KPK and to explicitly mark any omitted value before finalizing the answer.  \n\n**Do NOT confuse with:** a simple arithmetic slip that mis‑writes a factor; this code concerns *systematically leaving out an entire given number* in the procedure."
+  },
+  "KPF-04": {
+    "name": "Incomplete factor listing when manually enumerating factors",
+    "nature": "careless",
+    "severity": "minor",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 12,
+    "usage_card": "**Teacher‑Usage Card (KPF‑04 – Incomplete factor listing)**  \nWhen students list factors to find a GCF/LCM, check that every divisor of the target number appears; a missing factor (e.g., omitting 36 when listing divisors of 36) signals this misconception. Prompt the student to verify the list by re‑checking each integer up to the square root or by using prime‑factor multiplication to ensure completeness.\n\n**Do NOT confuse with:**  \nThis error is not a “wrong factor calculation” (mis‑multiplying or mis‑identifying a factor), but specifically the omission of one or more valid factors from an otherwise correct list."
+  },
+  "LIN-01": {
+    "name": "Gradient inverted/mangled",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 1,
+    "usage_card": "**Teacher‑usage card (LIN‑01 – Gradient inverted/mangled)**  \nRemind students that slope is Δy⁄Δx, so they must subtract the y‑coordinates of the same two points in the numerator and the x‑coordinates of those same points in the denominator, keeping the point order consistent. After they compute the fraction, verify that they have not mistaken the resulting value for the constant c (the y‑intercept).  \n\n**Do NOT confuse with**: mixing up the slope with the constant term c (the y‑intercept)."
+  },
+  "LOG-02": {
+    "name": "Log rules misapplied",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 10,
+    "usage_card": "**Teacher‑Usage Card (LOG‑02 – Misapplied Log Rules)**  \n- Expect students to treat log(ab) as log a + log b or log(a/b) as log a – log b only when the *argument* is a product or quotient; they often misuse the rule on a single fraction such as log 27⁄30 or swap bases and arguments.  \n- Prompt learners to rewrite the argument first (e.g., 27 = 3³, 30 = 3·10) and then apply the product/quotient property, checking that the base remains unchanged.\n\n**Do NOT confuse with:** applying the change‑of‑base formula or the power rule (log aⁿ = n·log a)."
+  },
+  "MEA-01": {
+    "name": "Perimeter vs area confused",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "MEASUREMENT",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (MEA‑01 – Perimeter vs. Area)**  \nWhen a problem asks for *area*, remind students to use a square‑unit formula (e.g., \\(l\\times w\\) for rectangles) and to keep the result in units²; when it asks for *perimeter*, they must add the lengths of all sides and keep the result in linear units. Check that the student’s answer matches the requested unit type—if they report a linear number for an area question (or a square‑unit number for a perimeter question), the misconception is present.  \n\n**Do NOT confuse with:** mixing *circumference* (a linear measure) with *area* of a shape’s surface."
+  },
+  "MEA-02": {
+    "name": "Unit conversion error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "MEASUREMENT",
+    "train_count": 8,
+    "usage_card": "**Teacher‑Usage Card (MEA‑02 – Unit‑Conversion Error)**  \nStudents incorrectly apply a length‑conversion factor (×10, ÷100, etc.) when converting areas (×100) or volumes (×1000), or they shift the decimal one place too far, producing answers that are off by a factor of 10, 100, or 1000. Prompt them to identify the dimension (length, area, volume), write the correct conversion factor for that dimension, and recompute the numeric value step‑by‑step.  \n\n**Do NOT confuse with:** a mistake that confuses the *units themselves* (e.g., using minutes instead of seconds) rather than applying the wrong magnitude factor for the same unit."
+  },
+  "MEA-03": {
+    "name": "Wrong/missing units",
+    "nature": "procedural",
+    "severity": "minor",
+    "section": "MEASUREMENT",
+    "train_count": 4,
+    "usage_card": "**Teacher‑Usage Card (MEA‑03 – Wrong/Missing Units)**  \n- Remind students that every computed quantity must carry the correct unit, and that the unit follows directly from the operation (e.g., length × length = area, length³ = volume).  \n- When grading, check that the unit matches the dimension of the answer; deduct only a minor penalty for a unit error that does not affect the numerical value.\n\n**Do NOT confuse with:** a “wrong answer” error (MEA‑01) – the calculation may be incorrect even if the unit is right."
+  },
+  "MEA-04": {
+    "name": "Wrong shape formula",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "MEASUREMENT",
+    "train_count": 18,
+    "usage_card": "**Teacher‑usage card (MEA‑04 – Wrong shape formula)**  \nWhen a student applies the area or volume formula of a different shape (e.g., using a square’s area for a parallelogram or the rectangle × height rule for a trapezoid), note the exact formula they mis‑used and the correct one for the given shape. Provide a brief correction that links the mistaken step to the proper geometric reasoning, and ask the student to recompute using the right formula.  \n\n**Do NOT confuse with:** “Using the correct formula but plugging in the wrong measurements” – that is a measurement‑error misconception, not MEA‑04."
+  },
+  "MEA-05": {
+    "name": "Surface area vs volume/face-count confused (3D)",
+    "nature": "conceptual",
+    "severity": "minor",
+    "section": "MEASUREMENT",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (MEA‑05)**  \nWhen students must decide how much material (paint, paper, water, etc.) is needed for a solid, prompt them to first identify whether the task asks for *surface area* (total area of all outer faces) or *volume* (space inside). Use a quick “SA vs V” checklist—count faces only for surface area, then multiply dimensions for volume—to prevent the common slip of equating face‑count with either measure.  \n\n**Do NOT confuse with:** Surface‑area problems are not about counting faces/edges, nor are they the same as volume calculations."
+  },
+  "NOT-01": {
+    "name": "Imprecise/incomplete notation without affecting correctness",
+    "nature": "careless",
+    "severity": "minor",
+    "section": "CROSS-STRAND",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (NOT‑01)**  \n- Mark when a student’s work contains a skipped step, illegible intermediate line, or loose notation (e.g., omitted a denominator or wrote a stray scratch) that does **not** alter the correctness of the final answer.  \n- Record the specific imprecision on the rubric and give a brief comment encouraging clearer notation, but do not deduct points for the final result.\n\n**Do NOT confuse with**: CAL‑01 (a numeric slip that changes the answer) or ANS‑01 (the final answer is actually wrong)."
+  },
+  "NOT-02": {
+    "name": "Chained equalities written with a reused '=' sign",
+    "nature": "procedural",
+    "severity": "minor",
+    "section": "CROSS-STRAND",
+    "train_count": 0,
+    "usage_card": "**Teacher‑Usage Card (NOT‑02 – Reused “=” in chained equalities)**  \nWhen you see a line such as `144 × 2 = 288 - 240 = 48`, mark it as NOT‑02: the student has linked separate calculations with a single “=” sign, which is a procedural notation error even though each step may be arithmetically correct. Remind students to write each independent step on its own line or use proper symbols (→, ≈, or separate equations) to show the sequence of operations.  \n\n**Do NOT confuse with:** a legitimate chain of equal values (e.g., `2 + 2 = 4 = 2 × 2`)."
+  },
+  "OOO-01": {
+    "name": "Order of operations ignored",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 30,
+    "usage_card": "**Teacher‑usage card (OOO‑01 – Order of operations ignored)**  \nWhen a student evaluates an expression strictly left‑to‑right, they treat + and – as having the same precedence as × and ÷, e.g., 2 + 3 × 4 → 20. Prompt them to rewrite the problem showing the intended grouping (e.g., “2 + (3 × 4)”) and to apply the conventional hierarchy: parentheses → multiplication/division → addition/subtraction.\n\n**Do NOT confuse with**: a “left‑to‑right only” strategy for evaluating a series of **addition/subtraction** (e.g., 5 – 2 + 3) which is actually correct under standard precedence."
+  },
+  "OOO-02": {
+    "name": "+/− sign associated with wrong term",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 5,
+    "usage_card": "**Teacher‑Usage Card (OOO‑02)**  \nWhen students simplify a same‑level + / – chain, they sometimes attach the sign to the wrong operand, treating the expression as if it were evaluated left‑to‑right; e.g., \\( \\frac23 + \\frac1{10} - \\frac23\\) becomes \\(\\frac23 - \\frac1{10}\\). Prompt them to write each term with its original sign before combining, and to check the sign of every operand after any regrouping or substitution.  \n\n**Do NOT confuse with**: the error of forgetting to distribute a negative sign across a parenthetical expression (e.g., \\(-(a-b) = -a + b\\))."
+  },
+  "OPS-01": {
+    "name": "Carrying/borrowing error",
+    "nature": "procedural",
+    "severity": "minor",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 16,
+    "usage_card": "**Teacher‑Usage Card (OPS‑01 – Carrying/Borrowing Error)**  \n- This code flags a procedural mistake in the mechanics of carrying (addition) or borrowing (subtraction) when working column‑wise with whole numbers (e.g., 305 − 78).  \n- Typical signs are wrong digits in the result, misplaced or missing carries/borrows, and chain‑borrowing errors across zeros; the error is minor but indicates a need to reteach the place‑value borrowing/carrying algorithm (Grade 4).\n\n**Do NOT confuse with**: a conceptual misunderstanding of the meaning of subtraction or addition (e.g., “subtracting means taking away”)—OPS‑01 concerns only the procedural carry/borrow step, not the underlying concept."
+  },
+  "OPS-02": {
+    "name": "Long division procedure error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 12,
+    "usage_card": "**Teacher‑Usage Card (OPS‑02 – Long‑Division Procedure Error)**  \nUse this code when a student’s error lies in the mechanics of the long‑division algorithm—incorrect set‑up of the dividend/divisor, bringing down digits in the wrong order, or omitting/misplacing quotient digits—whether dividing whole numbers or converting a fraction to a decimal. The mistake is procedural (major severity) and typical for grades 4‑6; it is not merely a borrowing or carrying error.  \n\n**Do NOT confuse with:** OPS‑01, which flags only carrying/borrowing mistakes in addition or subtraction, not errors in the division process itself."
+  },
+  "OTH-00": {
+    "name": "Other / uncategorized",
+    "nature": "",
+    "severity": "",
+    "section": "CATCH-ALL",
+    "train_count": 57,
+    "usage_card": "**Teacher‑usage card (OTH‑00 – Other / uncategorized)**  \nUse this code when a student’s misconception is genuine but does not match any existing taxonomy slot; always accompany it with a brief free‑text description of the error and the correct reasoning. It is ideal for novel or mixed‑category mistakes (e.g., misapplying a formula while also misinterpreting a word problem) and helps seed the next version of the taxonomy.  \n\n**Do NOT confuse with**: procedural slip‑ups or simple arithmetic mistakes that"
+  },
+  "PRO-01": {
+    "name": "\"And\" probabilities added",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (PRO‑01 – “And” probabilities added)**  \nStudents often treat the probability of two independent events occurring together as the sum of the individual probabilities (e.g., \\(P(A\\cap B)=P(A)+P(B)\\)) instead of multiplying them. Prompt learners to write the joint probability as a product of the separate probabilities and to check that the result never exceeds 1.  \n\n**Do NOT confuse with:** the rule for the probability of “or” events (union) where \\(P(A\\cup B)=P(A)+P(B)-P(A\\cap B)\\)."
+  },
+  "PRO-02": {
+    "name": "Replacement ignored",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (PRO‑02 – Replacement Ignored)**  \nWhen students treat a “without replacement” situation as if the total number of items stays the same, they compute the second‑draw probability with an unchanged denominator (or an incorrectly reduced one). Prompt them to explicitly recount the remaining objects after each draw and rewrite the fraction using the updated total before evaluating the probability.\n\n**Do NOT confuse with:** PRO‑01 (Replacement assumed) – the opposite error where a “with replacement” problem is mistakenly solved with a reduced denominator."
+  },
+  "PRO-03": {
+    "name": "Probability outside [0;1]",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 0,
+    "usage_card": "**PRO‑03 – Probability outside [0, 1]**  \nWhen a student claims a probability is negative or greater than one, prompt them to recall that probabilities must lie between 0 and 1 inclusive. Use a concrete example (e.g., flipping a fair coin) to illustrate the valid range and ask the student to re‑evaluate their calculation.  \n\n**Do NOT confuse with** the concept of odds, which can be greater than 1."
+  },
+  "PRO-04": {
+    "name": "Wrong sample space",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 22,
+    "usage_card": "**Teacher‑usage card (PRO‑04 – Wrong sample space)**  \nWhen students list outcomes, remind them that the sample space must contain **all distinct, equally likely elementary events** (e.g., ordered pairs for two dice → 6 × 6 = 36, not 12). Emphasize counting each *complete* outcome once before forming probabilities or ratios; missing or double‑counting outcomes leads to major errors in grades 8‑10.  \n\n**Do NOT confuse with:** confusing a wrong sample‑space count with a mis‑applied probability rule or with forgetting a condition such as “distinct digits.”"
+  },
+  "PV-01": {
+    "name": "Place value ignored",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Place Value & Operations",
+    "train_count": 10,
+    "usage_card": "**Teacher‑Usage Card (PV‑01 – Place‑Value Ignored)**  \nWhen students write a number by simply concatenating the given digits (e.g., “4 5 2 8 → 4528”) they are treating each digit as an independent whole number and ignoring its positional value (ones, tens, hundreds, etc.). Prompt them to decompose the number into its place‑value components (e.g., 4 × 10 000 + 5 × 1 000 + 2 × 100 + 8 × 1) and to align digits by column when adding or comparing.  \n\n**Do NOT confuse with:** a “digit‑reversal” error, where the order of digits is swapped, not a failure to apply place value."
+  },
+  "QUA-02": {
+    "name": "Quadratic factoring error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (QUA‑02 – Quadratic Factoring Error)**  \nWhen a student attempts to factor a quadratic or apply the quadratic formula, check that the product of the binomials reproduces the original \\(ax^{2}+bx+c\\); common slips include using the wrong constant term or mis‑applying the difference‑of‑squares pattern. Prompt the learner to verify by expanding the proposed factors or by substituting the roots back into the original equation before moving on.  \n\n**Do NOT confuse with:** a sign‑error in simplifying linear expressions (code LIN‑01)."
+  },
+  "RAT-01": {
+    "name": "Additive ratio thinking",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "NUMBER — Operation Properties, Powers, Ratios",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (RAT‑01 – Additive Ratio Thinking)**  \nStudents interpret a ratio as a simple difference, e.g., treating the growth factor (1 + r) as “14.4 M − 10 M = 4.4 M” instead of the multiplicative relationship 14.4 M ÷ 10 M = 1.44. Prompt them to rewrite the situation using division (or multiplication) to find the factor or rate, and ask them to check whether the answer scales the original quantity rather than merely subtracting it.  \n\n**Do NOT confuse with:** “Additive reasoning about fractions” (mistaking a fraction’s numerator for a part‑of‑whole difference)."
+  },
+  "RAT-02": {
+    "name": "Percent used as a plain number",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "NUMBER — Operation Properties, Powers, Ratios",
+    "train_count": 6,
+    "usage_card": "**Teacher‑usage card (RAT‑02 – Percent used as a plain number)**  \nStudents often write “15 % of $8 000 000$” as $8 000 000 × 15$ or divide by 30 instead of converting the percent to a decimal (15 % → 0.15 or 15/100). Remind them to first change the percent to a fraction/decimal before multiplying or dividing; the correct computation is $(15/100) × 8 000 000 = 1 200 000$.\n\n**Do NOT confuse with** – this is not the “percent‑of‑percent” error (e.g., treating 15 % of 20 % as 15 % + 20 %)."
+  },
+  "REL-01": {
+    "name": "Upload not relevant to the question",
+    "nature": "meta",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 8,
+    "usage_card": "**Teacher‑usage card (REL‑01"
+  },
+  "SEQ-01": {
+    "name": "Arithmetic vs geometric confused",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 7,
+    "usage_card": "**Teacher‑Usage Card (SEQ‑01 – Arithmetic vs. Geometric Confusion)**  \nStudents often rewrite exponential or doubling data as “add a fixed amount each step,” calculating a constant difference instead of a constant ratio; this leads to linear predictions that quickly diverge from the true growth pattern. Prompt them to identify whether the change between successive terms is additive (same Δ) or multiplicative (same r) and to set up the appropriate formula \\(a_{n}=a_{1}+ (n-1)Δ\\) **or** \\(a_{n}=a_{1}·r^{\\,n-1}\\).  \n\n**Do NOT confuse with:** treating a sequence’s *common ratio* as a *common difference* (i.e., mixing geometric growth with arithmetic progression)."
+  },
+  "SEQ-02": {
+    "name": "Wrong n-th term formula",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 9,
+    "usage_card": "**Teacher‑Usage Card (SEQ‑02 – Wrong n‑th term formula)**  \nWhen a problem asks for the n‑th term of an arithmetic or geometric sequence, remind students to use the term formula Uₙ = a + (n − 1) b (or Uₙ = a·rⁿ⁻¹) and not the sum‑of‑first‑n‑terms formula Sₙ = n/2[2a + (n − 1)b]. Emphasize locating the correct index for the given terms (e.g., recognizing that 15 is U₂, not U₁) before substituting into the term formula.  \n\n**Do NOT confuse with**: using the sum formula Sₙ or swapping the exponent/index in the geometric term formula."
+  },
+  "SET-01": {
+    "name": "Intersection vs union",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (SET‑01 – Intersection vs. Union)**  \nWhen students add the sizes of two sets, remind them to subtract the overlap: |A ∪ B| = |A| + |B| − |A ∩ B|. Use a Venn diagram to show that the intersection (the shaded overlap) must be counted only once, not twice.  \n\n**Do NOT confuse with:** treating the union symbol (∪) as if it meant “and” (intersection) or swapping ∩ and ∪ in set‑notation."
+  },
+  "SIM-01": {
+    "name": "Elimination/substitution error",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "ADVANCED TOPICS",
+    "train_count": 2,
+    "usage_card": "**Teacher‑Usage Card (SIM‑01 – Elimination/Substitution Error)**  \nWhen solving a system, double‑check that the terms you cancel truly have opposite signs and that any division step preserves the sign; a common slip is subtracting equations and mis‑computing the resulting coefficient (e.g., turning 12y into 2y) or dividing by a negative without flipping the sign. Prompt students to write the intermediate equation before simplifying and to verify the result by plugging the solution back into both original equations.\n\n**Do NOT confuse with** a sign‑error in distribution or factoring; SIM‑01 specifically concerns mistakes made during the elimination or substitution steps of a simultaneous‑equation solution."
+  },
+  "STA-01": {
+    "name": "Mean formula misapplied",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 13,
+    "usage_card": "**Teacher‑usage card (STA‑01 – Mean formula misapplied)**  \nStudents often write the mean equation incorrectly, either dividing the sum of values by the wrong count (e.g., using the sum of the data as the denominator or the number of groups instead of total observations) or treating a previously‑computed average as a single data point and averaging it again. Emphasize the correct formulation : \\(\\displaystyle \\bar{x}= \\frac{\\text{total sum of all observations}}{\\text{number of observations}}\\) and model the set‑up step before any arithmetic.\n\n**Do NOT confuse with** – confusing the mean with the median, mode, or other measures of central tendency."
+  },
+  "STA-03": {
+    "name": "Mean/median/mode confused",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 1,
+    "usage_card": "**Teacher‑Usage Card (STA‑03 – Mean/Median/Mode Confused)**  \nStudents often swap the definitions of mean, median, and mode, treating the average as the middle value or the most frequent value. Emphasize the distinct procedures: sum all numbers and divide by count for the mean; order the data and pick the middle term for the median; identify the value that appears most often for the mode.\n\n**Do NOT confuse with:** the “range” or “standard deviation,” which describe spread, not central tendency."
+  },
+  "STA-04": {
+    "name": "Grouped-data statistics",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 7,
+    "usage_card": "**Teacher‑Usage Card (STA‑04 – Grouped‑data statistics)**  \nUse this code when a student treats a frequency‑class table as raw data—e.g., summing only class midpoints or squaring \\(f_i x_i\\) instead of weighting deviations by the frequencies. The error leads to a major‑severity mis‑calculation of mean, median, or variance for Grade 10 grouped data.\n\n**Do NOT confuse with** – a mistake that ignores the class widths (using un‑weighted midpoints) rather than the frequencies."
+  },
+  "STA-05": {
+    "name": "Quartile position vs value",
+    "nature": "procedural",
+    "severity": "major",
+    "section": "DATA & PROBABILITY",
+    "train_count": 8,
+    "usage_card": "**Teacher‑Usage Card (STA‑05 – Quartile position vs. value)**  \nWhen students compute a quartile, first find its *position* using the curriculum’s rule (e.g., median of the lower/upper half or ¼(n + 1) interpolation); then convert that position to the *value* by applying the appropriate interpolation or averaging step. Mark the response incorrect if the student reports the position number itself as the quartile value or mixes up Q₁ and Q₃ positions.  \n\n**Do NOT confuse with:** treating the quartile’s index (e.g., 5th datum) as the quartile’s numeric value."
+  },
+  "UNT-01": {
+    "name": "Mixing incompatible quantities/units",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 7,
+    "usage_card": "**Teacher‑usage card (UNT‑01)**  \nWhen students combine numbers that represent different kinds of quantities—such as adding a percentage to a count of students, subtracting a kilogram value from a degree measure, or mixing angles with people counts—they are treating incompatible units as if they were the same. Prompt them to first translate every term into a common unit (e.g., convert percentages or angles to actual counts, or convert counts to percentages) before performing any arithmetic.  \n\n**Do NOT confuse with:** mixing compatible units (e.g., adding 3 m + 2 m) is fine; this code flags only operations that blend fundamentally different quantities."
+  },
+  "VIS-01": {
+    "name": "Misreading a figure/table/chart",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 41,
+    "usage_card": "**Teacher‑usage card (VIS‑01)**  \nWhen a student’s answer hinges on a number taken from a diagram, histogram, or table, check that the label (height, radius, class boundary, class width, row/column) matches the intended quantity; many errors arise from reading a total height as a slant height, treating class boundaries as midpoints, or using the wrong row/column. Prompt the student to annotate the figure with the exact variable they are extracting and to verify the unit and position before substituting it into formulas.\n\n**Do NOT confuse with** – this code is not about mis‑applying a formula or arithmetic error; it specifically targets misreading or mis‑labeling data presented visually."
+  },
+  "WOP-01": {
+    "name": "Wrong operation inferred from word-problem misreading",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 57,
+    "usage_card": "**Teacher‑Usage Card (WOP‑01)**  \nWhen a student writes a correct calculation but applies the wrong operation (e.g., adds instead of subtracts, multiplies instead of finding a fraction), note that the error stems from misreading the real‑world relationship, not from procedural mistakes. Prompt the learner to restate the problem in plain language, identify the intended relationship (difference, part‑of, total), and then choose the corresponding operation before re‑computing.  \n\n**Do NOT confuse with** – procedural slip‑ups where the student selects the right operation but executes it incorrectly."
+  },
+  "WOP-02": {
+    "name": "Uses an irrelevant/extraneous given number",
+    "nature": "conceptual",
+    "severity": "major",
+    "section": "CROSS-STRAND",
+    "train_count": 28,
+    "usage_card": "**Teacher‑Usage Card (WOP‑02 – Uses an irrelevant/extraneous given number)**  \nWhen a word problem supplies a number that serves a different purpose (e.g., a total distance, a distractor value, or a piece of background information), students sometimes insert it directly into the calculation as if it were an operand needed to answer the question. Prompt students to identify the role of each given quantity before deciding whether it belongs in the equation; if the number is “extra” or represents something else, it must be excluded or used only to find another required value.  \n\n**Do NOT confuse with:** “WOP‑02 is not the same as misreading a unit or mis‑interpreting a variable; it specifically involves treating a completely irrelevant given number as a necessary operand."
+  }
+}
